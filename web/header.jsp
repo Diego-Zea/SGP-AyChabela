@@ -13,6 +13,7 @@
     // Permisos por modulo, centralizados en la clase Acceso
     boolean verPlatos   = Acceso.tieneRol(usuarioSesion, "ADMIN", "MESERO", "COCINA");
     boolean verPedidos  = Acceso.tieneRol(usuarioSesion, "ADMIN", "MESERO", "COCINA");
+    boolean verMesas    = Acceso.tieneRol(usuarioSesion, "ADMIN", "MESERO");
     boolean verCocina   = Acceso.tieneRol(usuarioSesion, "ADMIN", "COCINA");
     boolean verInsumos  = Acceso.tieneRol(usuarioSesion, "ADMIN", "COCINA");
     boolean verUsuarios = Acceso.tieneRol(usuarioSesion, "ADMIN");
@@ -39,6 +40,9 @@
     <% } %>
     <% if (verCocina) { %>
     <a href="CocinaServlet"  class="<%= "cocina".equals(paginaActual)   ? "activo" : "" %>">Cocina</a>
+    <% } %>
+    <% if (verMesas) { %>
+    <a href="MesaServlet" class="<%= "mesas".equals(paginaActual) ? "activo" : "" %>">Mesas</a>
     <% } %>
     <% if (verInsumos) { %>
     <a href="InsumoServlet"  class="<%= "insumos".equals(paginaActual)  ? "activo" : "" %>">Insumos</a>

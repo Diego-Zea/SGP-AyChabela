@@ -78,7 +78,15 @@
                                             <p>Inventario y recetas de los platos</p>
                                         </div>
                                     </a>
-                                <% } %>
+     <% if (adminMenu || meseroMenu) { %>
+    <a href="MesaServlet">
+        <div class="menu-card">
+            <div class="icono">&#128666;</div>
+            <h3>Mesas</h3>
+            <p>Estado de las mesas del salon</p>
+        </div>
+    </a>
+<% } %>
                         </div>
                     </div>
 
