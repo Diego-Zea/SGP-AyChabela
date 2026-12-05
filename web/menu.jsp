@@ -94,6 +94,15 @@
                     </div>
                 </a>
                 <% }%>
+                <% if (adminMenu) { %>
+                 <a href="ReporteServlet">
+                     <div class="menu-card">
+                         <div class="icono">&#128202;</div>
+                         <h3>Reportes</h3>
+                         <p>Ventas, platos e insumos por periodo</p>
+                    </div>
+    </a>
+<% } %>
             </div>
         </div>
 

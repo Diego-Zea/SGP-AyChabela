@@ -17,6 +17,7 @@
     boolean verCocina   = Acceso.tieneRol(usuarioSesion, "ADMIN", "COCINA");
     boolean verInsumos  = Acceso.tieneRol(usuarioSesion, "ADMIN", "COCINA");
     boolean verUsuarios = Acceso.tieneRol(usuarioSesion, "ADMIN");
+    boolean verReportes = Acceso.tieneRol(usuarioSesion, "ADMIN");
 %>
 <header class="header">
     <h1>Ay Chabela - SGP</h1>
@@ -46,5 +47,8 @@
     <% } %>
     <% if (verInsumos) { %>
     <a href="InsumoServlet"  class="<%= "insumos".equals(paginaActual)  ? "activo" : "" %>">Insumos</a>
+    <% } %>
+    <% if (verReportes) { %>
+    <a href="ReporteServlet" class="<%= "reportes".equals(paginaActual) ? "activo" : "" %>">Reportes</a>
     <% } %>
 </nav>
