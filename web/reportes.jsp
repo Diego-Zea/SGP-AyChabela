@@ -4,6 +4,13 @@
 <%@ page import="capaEntidad.reporte.PlatoVendido, capaEntidad.reporte.InsumoConsumido" %>
 <% request.setAttribute("paginaActual", "reportes"); %>
 <%
+    // Si no se entro por el servlet, no hay datos que mostrar: se delega en el
+    if (request.getAttribute("resumen") == null) {
+        response.sendRedirect("ReporteServlet");
+        return;
+    }
+%>
+<%
     ResumenVentas resumen      = (ResumenVentas) request.getAttribute("resumen");
     List<VentaDia> ventas      = (List<VentaDia>) request.getAttribute("ventas");
     List<PlatoVendido> platos  = (List<PlatoVendido>) request.getAttribute("platos");
